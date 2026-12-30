@@ -1,12 +1,12 @@
 {
-  "name": "id-pln-token",
-  "short_name": "id-pln-token",
-  "lang": "en",
+  "name": "Kalkulator Token Listrik PLN",
+  "short_name": "PLN Token",
+  "description": "Kalkulator token listrik prabayar PLN (Nominal Rp → kWh & Reverse kWh → Rp, PBJT-TL 0%–10%, golongan R-1/R-2/R-3 & Bea Meterai).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
   "icons": [
     {
       "src": "./icons/app-192.png",

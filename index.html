@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-region="ID">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="id-pln-token — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Kalkulator token listrik prabayar PLN 2025–2026: hitung kWh dari nominal Rupiah & reverse kWh ke Rupiah, PBJT-TL / PPJ 0%–10% (DKI Jakarta 2,4%), golongan R-1/R-2/R-3, biaya admin & Bea Meterai, 100% lokal.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="id-pln-token">
-  <meta property="og:description" content="id-pln-token — a simple offline counter for phones, tablets and desktops.">
-  <title>id-pln-token</title>
+  <meta property="og:title" content="Kalkulator Token Listrik PLN 2026 — Hitung kWh, PBJT-TL & Reverse Rp (ID)">
+  <meta property="og:description" content="Hitung kWh bersih token prabayar PLN setelah PBJT-TL 0%–10% dan biaya admin bank, atau hitung nominal Rupiah dari target kWh untuk golongan R-1/R-2/R-3.">
+  <title>Kalkulator Token Listrik PLN</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,295 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">id-pln-token</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="ID">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Kalkulator Token Listrik PLN</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">ID · PLN 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Urungkan" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Ulangi" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Panduan dan pengaturan" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Tarif tenaga listrik ESDM dievaluasi tiap triwulan (2025–2026 stabil). Periksa penyesuaian tarif terbaru di web.pln.co.id.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Pengaturan tersimpan rusak atau berformat lebih baru. Nilai bawaan yang aman telah dipulihkan.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Hapus data tersimpan</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Terjadi kesalahan tak terduga. Atur ulang data atau muat ulang halaman.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Atur ulang</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabel" class="label" data-text="heroLabelForward">Energi listrik masuk ke meteran (kWh)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">R-1 1.300 VA · PBJT-TL 2,40%</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="primaryHeroOut" dir="ltr">67,60 kWh</output>
+          <span id="subMetricOut" class="sub-metric num" dir="ltr">Total bayar: Rp 102.500 (Token Rp 100.000 + Admin Rp 2.500) · Stroom bersih: Rp 97.656</span>
+        </div>
+
+        <div class="breakdown-panel">
+          <div class="breakdown-head">
+            <span class="label" data-text="breakdownHeading">Rincian struk token prabayar PLN</span>
+          </div>
+          <div id="receiptBreakdownList" class="tier-list"></div>
+          <div class="summary-lines">
+            <div class="sum-line">
+              <span data-text="nominalSummaryLabel">Nominal token PLN (inklusif PBJT-TL)</span>
+              <strong id="nominalSummaryOut" class="num" dir="ltr">Rp 100.000</strong>
+            </div>
+            <div class="sum-line">
+              <span data-text="tdlSummaryLabel">Tarif Dasar Listrik (TDL)</span>
+              <strong id="tdlRateOut" class="num" dir="ltr">Rp 1.444,70/kWh</strong>
+            </div>
+            <div class="sum-line compare-line">
+              <span data-text="totalPaidSummaryLabel">Total bayar di kasir / aplikasi</span>
+              <strong id="totalPaidOut" class="num" dir="ltr">Rp 102.500</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiEffRateLabel">Tarif efektif / kWh (total bayar)</span>
+            <strong id="effectiveRateOut" class="num accent-text" dir="ltr">Rp 1.516,27/kWh</strong>
+            <small id="effectiveRateSub" class="cell-sub num" dir="ltr">Tanpa admin: Rp 1.479,29/kWh</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDaysLabel">Estimasi ketahanan token</span>
+            <strong id="estDaysOut" class="num" dir="ltr">13,5 hari</strong>
+            <small id="estDaysSub" class="cell-sub num" dir="ltr">Pada pemakaian 5,0 kWh/hari</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiNetShareLabel">Porsi listrik bersih</span>
+            <strong id="netShareOut" class="num accent-text" dir="ltr">95,27%</strong>
+            <small id="netShareSub" class="cell-sub num" dir="ltr">Pajak &amp; biaya: Rp 4.844 (4,73%)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDenomLabel">Pecahan token PLN terdekat</span>
+            <strong id="denomHintOut" class="num" dir="ltr">Rp 100.000</strong>
+            <small id="denomHintSub" class="cell-sub num" dir="ltr">Bebas Bea Meterai (≤ Rp 5.000.000)</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner"></p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="modeLabel">Mode perhitungan</span>
+          <div class="seg-row-2" role="group">
+            <button type="button" class="seg-btn" data-calc-mode="forward" aria-pressed="true" data-text="modeForwardBtn">Beli Token (Rp → kWh)</button>
+            <button type="button" class="seg-btn" data-calc-mode="reverse" aria-pressed="false" data-text="modeReverseBtn">Target kWh (kWh → Rp)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vaClassSelect" class="label" data-text="vaClassLabel">Golongan daya rumah tangga PLN (ESDM 2025–2026)</label>
+          <select id="vaClassSelect" class="select-field">
+            <option value="r1_450" data-text="va_r1_450">R-1/TR 450 VA (Subsidi) · Rp 415/kWh</option>
+            <option value="r1_900_sub" data-text="va_r1_900_sub">R-1/TR 900 VA (Subsidi) · Rp 605/kWh</option>
+            <option value="r1m_900" data-text="va_r1m_900">R-1M/TR 900 VA (RTM) · Rp 1.352/kWh</option>
+            <option value="r1_1300" selected data-text="va_r1_1300">R-1/TR 1.300 VA · Rp 1.444,70/kWh</option>
+            <option value="r1_2200" data-text="va_r1_2200">R-1/TR 2.200 VA · Rp 1.444,70/kWh</option>
+            <option value="r2_3500" data-text="va_r2_3500">R-2/TR 3.500–5.500 VA · Rp 1.699,53/kWh</option>
+            <option value="r3_6600" data-text="va_r3_6600">R-3/TR ≥6.600 VA · Rp 1.699,53/kWh</option>
+          </select>
+        </div>
+
+        <div id="forwardNominalGroup" class="field">
+          <label for="tokenNominalInput" class="label" data-text="nominalLabel">Nominal token listrik PLN (Rp 0–10.000.000)</label>
+          <div class="chip-grid-6" role="group">
+            <button id="denom20kBtn" type="button" class="chip-btn" aria-pressed="false" data-text="denom20k">20rb</button>
+            <button id="denom50kBtn" type="button" class="chip-btn" aria-pressed="false" data-text="denom50k">50rb</button>
+            <button id="denom100kBtn" type="button" class="chip-btn" aria-pressed="true" data-text="denom100k">100rb</button>
+            <button id="denom200kBtn" type="button" class="chip-btn" aria-pressed="false" data-text="denom200k">200rb</button>
+            <button id="denom500kBtn" type="button" class="chip-btn" aria-pressed="false" data-text="denom500k">500rb</button>
+            <button id="denom1mBtn" type="button" class="chip-btn" aria-pressed="false" data-text="denom1m">1jt</button>
+          </div>
+          <div class="stepper">
+            <button id="tokenNominalDown" type="button" aria-label="-50000 Rp" data-text="step50kDown">−50rb</button>
+            <input size="1" id="tokenNominalInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="10000000" value="100000" dir="ltr">
+            <button id="tokenNominalUp" type="button" aria-label="+50000 Rp" data-text="step50kUp">+50rb</button>
+          </div>
+        </div>
+
+        <div id="reverseKwhGroup" class="field" hidden>
+          <label for="targetKwhInput" class="label" data-text="targetKwhLabel">Target energi listrik (0,00–20.000,00 kWh)</label>
+          <div class="chip-grid-4" role="group">
+            <button id="rev50Btn" type="button" class="chip-btn" aria-pressed="false" data-text="revChip50">50 kWh</button>
+            <button id="rev100Btn" type="button" class="chip-btn" aria-pressed="true" data-text="revChip100">100 kWh</button>
+            <button id="rev200Btn" type="button" class="chip-btn" aria-pressed="false" data-text="revChip200">200 kWh</button>
+            <button id="rev500Btn" type="button" class="chip-btn" aria-pressed="false" data-text="revChip500">500 kWh</button>
+          </div>
+          <div class="stepper">
+            <button id="targetKwhDown" type="button" aria-label="-10 kWh">−10</button>
+            <input size="1" id="targetKwhInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="20000,00" value="100,00" dir="ltr">
+            <button id="targetKwhUp" type="button" aria-label="+10 kWh">+10</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pbjtRateInput" class="label" data-text="pbjtLabel">Tarif PBJT-TL / PPJ daerah (0,00%–10,00%, UU HKPD)</label>
+          <div class="chip-grid-4" role="group">
+            <button id="pbjtJakartaBtn" type="button" class="chip-btn" aria-pressed="true" data-text="pbjtChipJakarta">DKI 2,4%</button>
+            <button id="pbjtRef3Btn" type="button" class="chip-btn" aria-pressed="false" data-text="pbjtChipRef3">3% (Ref)</button>
+            <button id="pbjtBandungBtn" type="button" class="chip-btn" aria-pressed="false" data-text="pbjtChipBandung">Bdg 8%</button>
+            <button id="pbjtSurabayaBtn" type="button" class="chip-btn" aria-pressed="false" data-text="pbjtChipSurabaya">Sby 10%</button>
+          </div>
+          <div class="stepper">
+            <button id="pbjtRateDown" type="button" aria-label="-0,5%">−0,5</button>
+            <input size="1" id="pbjtRateInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="10,00" value="2,40" dir="ltr">
+            <button id="pbjtRateUp" type="button" aria-label="+0,5%">+0,5</button>
+          </div>
+        </div>
+
+        <div class="dual-field-row">
+          <div class="field">
+            <label for="adminFeeInput" class="label" data-text="adminLabel">Biaya admin (Rp)</label>
+            <div class="stepper stepper-compact">
+              <button id="adminFeeDown" type="button" aria-label="-500 Rp">−500</button>
+              <input size="1" id="adminFeeInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="10000" value="2500" dir="ltr">
+              <button id="adminFeeUp" type="button" aria-label="+500 Rp">+500</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dailyKwhInput" class="label" data-text="dailyKwhLabel">Pemakaian / hari (kWh)</label>
+            <div class="stepper stepper-compact">
+              <button id="dailyKwhDown" type="button" aria-label="-1 kWh">−1</button>
+              <input size="1" id="dailyKwhInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,1" data-max="500,0" value="5,0" dir="ltr">
+              <button id="dailyKwhUp" type="button" aria-label="+1 kWh">+1</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p class="statutory-bar" data-text="formulaRuleBar">Presisi BigInt eksak (HALF_UP) · TDL ESDM 2025–2026 &amp; UU HKPD No. 1/2022 · 100% lokal</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Aturan aktif:</span>
+          <code id="traceRuleVal">id-pln-esdm-2026 · 2025-01-01</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Sertakan nominal, kWh &amp; tautan #-skenario saat berbagi</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Bagikan</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Salin</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Cetak</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Atur ulang</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Pilih dan salin hasil perhitungan token listrik PLN:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Tutup</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">Panduan &amp; pengaturan</h2>
+      <button id="close" aria-label="Tutup">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">Bahasa</label>
+      <select id="language" aria-label="Bahasa"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Bagikan tautan aplikasi</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Tarif Dasar Listrik (TDL) &amp; Rumus PBJT-TL Resmi PLN</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Biaya Admin, Bea Meterai &amp; Cakupan</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Penafian &amp; Privasi</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>Periksa dan pasang pembaruan</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="id-pln-token.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">Unduh berkas HTML luring</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">Riwayat versi</summary>
+      <div class="current-version"><span data-text="pastCurrent">Versi saat ini</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Tampilkan semua versi</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=id-pln-token&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Aplikasi lainnya dari TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=id-pln-token&amp;lang=en&amp;v=v001" target="_blank" rel="noopener noreferrer" data-text="feedback">Kirim masukan</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" role="status" aria-live="polite" popover="manual">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Urungkan</button>
+  </div>
 </body>
 </html>

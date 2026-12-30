@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "id-pln-token",
+  "cases": [
+    {
+      "id": "ID-PLN-01-ZERO-NOMINAL-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Prepaid-Zero-Nominal"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "0",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "tariffSen": "144470",
+        "effectiveNominalRp": "0",
+        "netElectricityValueRp": "0",
+        "pbjtTaxRp": "0",
+        "stampDutyRp": "0",
+        "appliedAdminFeeRp": "0",
+        "totalPaidRp": "0",
+        "kwhReceivedX100": "0",
+        "effectiveRateSen": "0",
+        "nominalRateSen": "0",
+        "estimatedDaysX10": "0",
+        "totalOverheadRp": "0",
+        "overheadBps": "0",
+        "netShareBps": "0"
+      },
+      "derivation": [
+        "Rp 0 token yields Rp 0 net electricity, Rp 0 PBJT-TL, Rp 0 admin fee, Rp 0 total paid, 0.00 kWh, and 0 Rp/kWh (no division by zero)."
+      ]
+    },
+    {
+      "id": "ID-PLN-02-DEFAULT-100K-R1-1300-DKI-240",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R1-1300",
+        "Perda-DKI-1-2024-PBJT-2.4pct"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "tariffSen": "144470",
+        "effectiveNominalRp": "100000",
+        "netElectricityValueRp": "97656",
+        "pbjtTaxRp": "2344",
+        "stampDutyRp": "0",
+        "appliedAdminFeeRp": "2500",
+        "totalPaidRp": "102500",
+        "kwhReceivedX100": "6760",
+        "effectiveRateSen": "151627",
+        "nominalRateSen": "147929",
+        "estimatedDaysX10": "135",
+        "totalOverheadRp": "4844",
+        "overheadBps": "473",
+        "netShareBps": "9527"
+      },
+      "derivation": [
+        "DKI Jakarta residential PBJT-TL 2.40% (Perda DKI Jakarta No. 1/2024): net = round(100,000 * 10000 / 10240) = 97,656 Rp; PBJT = 100,000 - 97,656 = 2,344 Rp.",
+        "kWh = round(97,656 * 10000 / 144,470) = round(6759.604) = 6,760 (67.60 kWh).",
+        "Total paid = 100,000 + 2,500 = 102,500 Rp; effective rate = round(102,500 * 10000 / 6760) = 151,627 sen (Rp 1,516.27/kWh); days = round(6760 / 50) = 135 (13.5 days)."
+      ]
+    },
+    {
+      "id": "ID-PLN-03-100K-R1-1300-PPJ-300",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Struk-100k-3pct-97087"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "3,00",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "97087",
+        "pbjtTaxRp": "2913",
+        "totalPaidRp": "102500",
+        "kwhReceivedX100": "6720",
+        "estimatedDaysX10": "134"
+      },
+      "derivation": [
+        "3.00% PBJT-TL: net = round(100,000 * 10000 / 10300) = 97,087 Rp; PBJT = 2,913 Rp.",
+        "kWh = round(97,087 * 10000 / 144,470) = 6,720 (67.20 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-04-100K-R1-1300-BANDUNG-800",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "Perda-Bandung-Art29-PBJT-8pct"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "8,00",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "92593",
+        "pbjtTaxRp": "7407",
+        "totalPaidRp": "102500",
+        "kwhReceivedX100": "6409"
+      },
+      "derivation": [
+        "8.00% PBJT-TL: net = round(100,000 * 10000 / 10800) = 92,593 Rp; PBJT = 7,407 Rp; kWh = round(92,593 * 10000 / 144,470) = 6,409 (64.09 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-05-100K-R1-1300-SURABAYA-1000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "UU-HKPD-Pasal-58-Surabaya-10pct"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "10,00",
+        "adminFeeRp": "3000",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "90909",
+        "pbjtTaxRp": "9091",
+        "appliedAdminFeeRp": "3000",
+        "totalPaidRp": "103000",
+        "kwhReceivedX100": "6293"
+      },
+      "derivation": [
+        "UU HKPD statutory max 10.00% PBJT-TL: net = round(100,000 * 10000 / 11000) = 90,909 Rp; PBJT = 9,091 Rp; kWh = round(90,909 * 10000 / 144,470) = 6,293 (62.93 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-06-20K-SMALL-TOKEN-R1-450-SUB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R1-450-Subsidi"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_450",
+        "tokenNominalRp": "20000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "3,0"
+      },
+      "expected": {
+        "tariffSen": "41500",
+        "isSubsidizedFlag": "1",
+        "netElectricityValueRp": "19531",
+        "pbjtTaxRp": "469",
+        "totalPaidRp": "22500",
+        "kwhReceivedX100": "4706",
+        "estimatedDaysX10": "157"
+      },
+      "derivation": [
+        "R-1/TR 450 VA Subsidi (Rp 415/kWh): net = round(20,000 * 10000 / 10240) = 19,531 Rp; kWh = round(19,531 * 10000 / 41,500) = 4,706 (47.06 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-07-50K-R1-900-SUB-PPJ-300",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R1-900-Subsidi"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_900_sub",
+        "tokenNominalRp": "50000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "3,00",
+        "adminFeeRp": "2500",
+        "dailyKwh": "4,0"
+      },
+      "expected": {
+        "tariffSen": "60500",
+        "isSubsidizedFlag": "1",
+        "netElectricityValueRp": "48544",
+        "pbjtTaxRp": "1456",
+        "totalPaidRp": "52500",
+        "kwhReceivedX100": "8024",
+        "estimatedDaysX10": "201"
+      },
+      "derivation": [
+        "R-1/TR 900 VA Subsidi (Rp 605/kWh): net = round(50,000 * 10000 / 10300) = 48,544 Rp; kWh = round(48,544 * 10000 / 60,500) = 8,024 (80.24 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-08-200K-R1M-900-RTM-PPJ-500",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R1M-900-RTM"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1m_900",
+        "tokenNominalRp": "200000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "5,00",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "tariffSen": "135200",
+        "isSubsidizedFlag": "0",
+        "netElectricityValueRp": "190476",
+        "pbjtTaxRp": "9524",
+        "totalPaidRp": "202500",
+        "kwhReceivedX100": "14088",
+        "estimatedDaysX10": "282"
+      },
+      "derivation": [
+        "R-1M/TR 900 VA RTM (Rp 1,352/kWh): net = round(200,000 * 10000 / 10500) = 190,476 Rp; kWh = round(190,476 * 10000 / 135,200) = 14,088 (140.88 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-09-500K-R1-2200-DKI-240",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R1-2200"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_2200",
+        "tokenNominalRp": "500000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "10,0"
+      },
+      "expected": {
+        "tariffSen": "144470",
+        "netElectricityValueRp": "488281",
+        "pbjtTaxRp": "11719",
+        "totalPaidRp": "502500",
+        "kwhReceivedX100": "33798",
+        "estimatedDaysX10": "338"
+      },
+      "derivation": [
+        "R-1/TR 2,200 VA (Rp 1,444.70/kWh): net = round(500,000 * 10000 / 10240) = 488,281 Rp; kWh = round(488,281 * 10000 / 144,470) = 33,798 (337.98 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-10-1M-R2-3500-SURABAYA-1000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R2-3500"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r2_3500",
+        "tokenNominalRp": "1000000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "10,00",
+        "adminFeeRp": "3000",
+        "dailyKwh": "15,0"
+      },
+      "expected": {
+        "tariffSen": "169953",
+        "netElectricityValueRp": "909091",
+        "pbjtTaxRp": "90909",
+        "totalPaidRp": "1003000",
+        "kwhReceivedX100": "53491",
+        "estimatedDaysX10": "357"
+      },
+      "derivation": [
+        "R-2/TR 3,500-5,500 VA (Rp 1,699.53/kWh): net = round(1,000,000 * 10000 / 11000) = 909,091 Rp; kWh = round(909,091 * 10000 / 169,953) = 53,491 (534.91 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-11-500K-R3-6600-ZERO-PBJT-ZERO-ADMIN",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "ESDM-2025-2026-R3-6600-Zero-Tax"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r3_6600",
+        "tokenNominalRp": "500000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "0,00",
+        "adminFeeRp": "0",
+        "dailyKwh": "20,0"
+      },
+      "expected": {
+        "tariffSen": "169953",
+        "netElectricityValueRp": "500000",
+        "pbjtTaxRp": "0",
+        "appliedAdminFeeRp": "0",
+        "totalPaidRp": "500000",
+        "kwhReceivedX100": "29420",
+        "totalOverheadRp": "0",
+        "overheadBps": "0",
+        "netShareBps": "10000"
+      },
+      "derivation": [
+        "0% PBJT-TL and Rp 0 admin: 100% of Rp 500,000 converts to electricity; kWh = round(500,000 * 10000 / 169,953) = 29,420 (294.20 kWh)."
+      ]
+    },
+    {
+      "id": "ID-PLN-12-METERAI-EXACT-5M-NO-DUTY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "UU-10-2020-Bea-Meterai-5M-Exact"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r3_6600",
+        "tokenNominalRp": "5000000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "25,0"
+      },
+      "expected": {
+        "effectiveNominalRp": "5000000",
+        "stampDutyRp": "0",
+        "totalPaidRp": "5002500",
+        "netElectricityValueRp": "4882813",
+        "pbjtTaxRp": "117187"
+      },
+      "derivation": [
+        "UU No. 10/2020 stamp duty applies strictly above Rp 5,000,000; exact Rp 5,000,000 has Rp 0 meterai."
+      ]
+    },
+    {
+      "id": "ID-PLN-13-METERAI-5M-PLUS-1-APPLIES",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "UU-10-2020-Bea-Meterai-Above-5M"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r3_6600",
+        "tokenNominalRp": "5000001",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "25,0"
+      },
+      "expected": {
+        "effectiveNominalRp": "5000001",
+        "stampDutyRp": "10000",
+        "totalPaidRp": "5012501"
+      },
+      "derivation": [
+        "Rp 5,000,001 exceeds Rp 5,000,000 threshold, triggering Rp 10,000 Bea Meterai; total paid = 5,000,001 + 10,000 + 2,500 = 5,012,501 Rp."
+      ]
+    },
+    {
+      "id": "ID-PLN-14-REVERSE-ZERO-KWH-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Reverse-Zero-kWh"
+      ],
+      "input": {
+        "calcMode": "reverse",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "0,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "effectiveNominalRp": "0",
+        "netElectricityValueRp": "0",
+        "pbjtTaxRp": "0",
+        "stampDutyRp": "0",
+        "appliedAdminFeeRp": "0",
+        "totalPaidRp": "0",
+        "kwhReceivedX100": "0",
+        "effectiveRateSen": "0"
+      },
+      "derivation": [
+        "Reverse 0.00 kWh requires Rp 0 nominal token, Rp 0 admin fee, and Rp 0 total paid."
+      ]
+    },
+    {
+      "id": "ID-PLN-15-REVERSE-100KWH-R1-1300-DKI-240",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Reverse-100kWh-DKI"
+      ],
+      "input": {
+        "calcMode": "reverse",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "144470",
+        "pbjtTaxRp": "3467",
+        "effectiveNominalRp": "147937",
+        "stampDutyRp": "0",
+        "appliedAdminFeeRp": "2500",
+        "totalPaidRp": "150437",
+        "kwhReceivedX100": "10000",
+        "estimatedDaysX10": "200"
+      },
+      "derivation": [
+        "Reverse 100.00 kWh at Rp 1,444.70/kWh: net = 144,470 Rp; PBJT 2.40% = round(144,470 * 240 / 10000) = 3,467 Rp; nominal = 147,937 Rp; total incl. Rp 2,500 admin = 150,437 Rp."
+      ]
+    },
+    {
+      "id": "ID-PLN-16-REVERSE-100KWH-R2-3500-SURABAYA-1000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Reverse-100kWh-R2-10pct"
+      ],
+      "input": {
+        "calcMode": "reverse",
+        "vaClass": "r2_3500",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "10,00",
+        "adminFeeRp": "3000",
+        "dailyKwh": "10,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "169953",
+        "pbjtTaxRp": "16995",
+        "effectiveNominalRp": "186948",
+        "totalPaidRp": "189948",
+        "kwhReceivedX100": "10000",
+        "estimatedDaysX10": "100"
+      },
+      "derivation": [
+        "Reverse 100.00 kWh at Rp 1,699.53/kWh: net = 169,953 Rp; PBJT 10% = round(169,953 * 1000 / 10000) = 16,995 Rp; nominal = 186,948 Rp; total incl. Rp 3,000 admin = 189,948 Rp."
+      ]
+    },
+    {
+      "id": "ID-PLN-17-REVERSE-50KWH-R1-450-SUB-PPJ-300",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Reverse-50kWh-R1-450"
+      ],
+      "input": {
+        "calcMode": "reverse",
+        "vaClass": "r1_450",
+        "tokenNominalRp": "100000",
+        "targetKwh": "50,00",
+        "pbjtRatePct": "3,00",
+        "adminFeeRp": "2500",
+        "dailyKwh": "2,5"
+      },
+      "expected": {
+        "netElectricityValueRp": "20750",
+        "pbjtTaxRp": "623",
+        "effectiveNominalRp": "21373",
+        "totalPaidRp": "23873",
+        "kwhReceivedX100": "5000",
+        "estimatedDaysX10": "200"
+      },
+      "derivation": [
+        "Reverse 50.00 kWh at Rp 415/kWh: net = 20,750 Rp; PBJT 3% = round(20,750 * 300 / 10000) = 623 Rp; nominal = 21,373 Rp; total incl. Rp 2,500 admin = 23,873 Rp."
+      ]
+    },
+    {
+      "id": "ID-PLN-18-REVERSE-3500KWH-R3-6600-TRIGGERS-METERAI",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2026",
+      "sourceRefs": [
+        "PLN-Reverse-3500kWh-Meterai"
+      ],
+      "input": {
+        "calcMode": "reverse",
+        "vaClass": "r3_6600",
+        "tokenNominalRp": "100000",
+        "targetKwh": "3500,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "50,0"
+      },
+      "expected": {
+        "netElectricityValueRp": "5948355",
+        "pbjtTaxRp": "142761",
+        "effectiveNominalRp": "6091116",
+        "stampDutyRp": "10000",
+        "totalPaidRp": "6103616",
+        "kwhReceivedX100": "350000",
+        "estimatedDaysX10": "700"
+      },
+      "derivation": [
+        "Reverse 3,500.00 kWh at Rp 1,699.53/kWh: net = 5,948,355 Rp; PBJT 2.40% = 142,761 Rp; nominal = 6,091,116 Rp (> 5M triggers Rp 10,000 meterai); total = 6,103,616 Rp."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "ID-PLN-AMOUNT-001: Exact integer Rupiah parser (0..10000000 Rp, digits=0) rejecting grouping dots, decimals, and negatives",
+      "digits": 0,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "100.000",
+        null
+      ],
+      "min": "0",
+      "max": "10000000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "100000",
+          100000
+        ],
+        [
+          "5000000",
+          5000000
+        ],
+        [
+          "10000000",
+          10000000
+        ],
+        [
+          "10000001",
+          null
+        ],
+        [
+          "100000,50",
+          null
+        ],
+        [
+          "-50000",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "tokenNominalField": {
+        "basis": "ID-PLN-FIELD-NOMINAL-001: tokenNominalRp accepts whole Rupiah 0..10000000 and retracts kwhReceivedX100 on empty, negative, decimal, grouped, or >10000000",
+        "field": "tokenNominalRp",
+        "outputId": "kwhReceivedX100",
+        "valid": [
+          "100000",
+          6760
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1000",
+            null
+          ],
+          [
+            "100000,5",
+            null
+          ],
+          [
+            "100.000",
+            null
+          ],
+          [
+            "10000001",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "100000",
+            6760
+          ]
+        ]
+      },
+      "targetKwhField": {
+        "basis": "ID-PLN-FIELD-TARGETKWH-001: targetKwh accepts comma-decimal 0,00..20000,00 kWh and retracts effectiveNominalRp on empty, negative, dot-decimal, or >20000,00",
+        "field": "targetKwh",
+        "outputId": "effectiveNominalRp",
+        "valid": [
+          {
+            "calcMode": "reverse",
+            "targetKwh": "100,00"
+          },
+          147937
+        ],
+        "cases": [
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": ""
+            },
+            null
+          ],
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": "-10,00"
+            },
+            null
+          ],
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": "100.50"
+            },
+            null
+          ],
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": "20000,01"
+            },
+            null
+          ],
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": "0,00"
+            },
+            0
+          ],
+          [
+            {
+              "calcMode": "reverse",
+              "targetKwh": "100,00"
+            },
+            147937
+          ]
+        ]
+      },
+      "pbjtRateField": {
+        "basis": "ID-PLN-FIELD-PBJT-001: pbjtRatePct accepts 0,00..10,00% (UU HKPD cap) and retracts pbjtTaxRp on >10,00, negative, or dot-decimal",
+        "field": "pbjtRatePct",
+        "outputId": "pbjtTaxRp",
+        "valid": [
+          "2,40",
+          2344
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0,50",
+            null
+          ],
+          [
+            "10,01",
+            null
+          ],
+          [
+            "2.40",
+            null
+          ],
+          [
+            "0,00",
+            0
+          ],
+          [
+            "10,00",
+            9091
+          ]
+        ]
+      },
+      "adminFeeField": {
+        "basis": "ID-PLN-FIELD-ADMIN-001: adminFeeRp accepts whole Rupiah 0..10000 and retracts totalPaidRp on negative, decimal, or >10000",
+        "field": "adminFeeRp",
+        "outputId": "totalPaidRp",
+        "valid": [
+          "2500",
+          102500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "2500,5",
+            null
+          ],
+          [
+            "10001",
+            null
+          ],
+          [
+            "0",
+            100000
+          ],
+          [
+            "3000",
+            103000
+          ]
+        ]
+      },
+      "dailyKwhField": {
+        "basis": "ID-PLN-FIELD-DAILYKWH-001: dailyKwh accepts 0,1..500,0 kWh/day and retracts estimatedDaysX10 on 0,0 (zero denominator), negative, or >500,0",
+        "field": "dailyKwh",
+        "outputId": "estimatedDaysX10",
+        "valid": [
+          "5,0",
+          135
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,0",
+            null
+          ],
+          [
+            "-5,0",
+            null
+          ],
+          [
+            "500,1",
+            null
+          ],
+          [
+            "5,0",
+            135
+          ],
+          [
+            "10,0",
+            68
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "meterai5MillionCliff": {
+        "basis": "ID-PLN-BOUNDARY-METERAI-5M: UU No. 10/2020 stamp duty is Rp 0 at Rp 4,999,999 and Rp 5,000,000, jumping to Rp 10,000 at Rp 5,000,001",
+        "field": "tokenNominalRp",
+        "outputId": "stampDutyRp",
+        "before": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r3_6600",
+            "tokenNominalRp": "4999999",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          0
+        ],
+        "at": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r3_6600",
+            "tokenNominalRp": "5000000",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          0
+        ],
+        "after": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r3_6600",
+            "tokenNominalRp": "5000001",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          10000
+        ]
+      },
+      "zeroNominalNoAdminCliff": {
+        "basis": "ID-PLN-BOUNDARY-ZERO-ADMIN: Rp 0 token applies Rp 0 admin fee (totalPaid=0), while Rp 1 token applies admin fee (totalPaid=2501)",
+        "field": "tokenNominalRp",
+        "outputId": "totalPaidRp",
+        "before": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r1_1300",
+            "tokenNominalRp": "0",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          0
+        ],
+        "at": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r1_1300",
+            "tokenNominalRp": "1",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          2501
+        ],
+        "after": [
+          {
+            "calcMode": "forward",
+            "vaClass": "r1_1300",
+            "tokenNominalRp": "20000",
+            "pbjtRatePct": "2,40",
+            "adminFeeRp": "2500"
+          },
+          22500
+        ]
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "draft",
+  "status": "confirmed",
   "device": "general",
   "checkedVersion": "v001",
   "sources": [
@@ -9,15 +9,15 @@
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "一般全裝置工具的共同起點",
-      "reason": "依實際用途確認輸入與支援範圍",
+      "scope": "印尼 PLN 住宅預付電費代幣（Token Listrik Prabayar）正推與反推試算（R-1/R-2/R-3 費率、PBJT-TL 地方路燈稅 0%–10%、銀行手續費與 Bea Meterai Rp 10.000）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
       "version": "R219 r3"
     }
   ],
   "tasks": [
     {
-      "id": "main",
-      "name": "完成一次主要操作",
+      "id": "id-pln-token-calculation",
+      "name": "切換正推（Nominal Rp → kWh）與反推（Target kWh → Rp）、7 種住宅 VA 費率等級、PBJT-TL 地區稅率預設與自訂、銀行手續費與日均用電度數，並核對 Stroom 淨額、PBJT-TL 稅額、有效單價、可用天數與 500 萬印尼盾印花稅門檻",
       "sources": [
         "devices"
       ],
@@ -37,9 +37,9 @@
             "max": [1024, 1366]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "行動直向操作"
+          "minimum": "頂列 ≤ 56px，首屏即見實際入帳 kWh（或反推所需 Rupiah）、Stroom 與 PBJT-TL 拆分及有效單價",
+          "fallback": "保留完整整數／逗號小數輸入、加減步進與純文字複製區",
+          "reason": "印尼家庭與租屋族在手機購買 PLN Token 前即時換算可得度數與銀行手續費總支出"
         },
         {
           "id": "landscape",
@@ -56,9 +56,9 @@
             "max": [1366, 1024]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "旋轉後仍可完成操作"
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
         },
         {
           "id": "desktop",
@@ -76,9 +76,9 @@
             "max": [1920, 1080]
           },
           "dpr": [1],
-          "minimum": "可用滑鼠或鍵盤操作",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "桌面與分割視窗"
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 PLN 預付電費代幣面額、比較各 VA 等級與規劃月度電費預算"
         }
       ]
     }

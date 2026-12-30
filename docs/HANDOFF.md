@@ -1,47 +1,34 @@
-# id-pln-token 接手紀錄
+# Handoff (`id-pln-token`)
 
-## 施工前查核與適用條件
+## 目前狀態
+- **版本**：`v001 · Beta`（尚未推送 GitHub，待評審與最終交付）
+- **定位**：印尼 PLN 預付電費代幣（Token Listrik Prabayar）正推與反推試算工具（M02 Energy Bill，`(A)` 類 `data-region="ID"`、`ID-National`、`Asia/Jakarta`、ISO 4217 `IDR`、雙語 `[id, en]` UI ＋ 18 語公開目錄名）。
+- **測試矩陣**：[tools/test-profile.json](../tools/test-profile.json)（`status: confirmed`，`checkedVersion: v001`）。
 
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
+## 法規與公式依據（2025–2026 實查）
+1. **Kementerian ESDM / PT PLN (Persero) 2025–2026 住宅預付電價（TDL，穩定未調漲）**：
+   - `R-1/TR 450 VA`（Subsidi）：`Rp 415/kWh`
+   - `R-1/TR 900 VA`（Subsidi）：`Rp 605/kWh`
+   - `R-1M/TR 900 VA`（RTM Non-Subsidi）：`Rp 1.352/kWh`
+   - `R-1/TR 1.300 VA` & `2.200 VA`：`Rp 1.444,70/kWh`
+   - `R-2/TR 3.500–5.500 VA` & `R-3/TR ≥6.600 VA`：`Rp 1.699,53/kWh`
+2. **PBJT-TL（Pajak Barang dan Jasa Tertentu atas Tenaga Listrik，UU HKPD No. 1/2022 Pasal 58 上限 10%）**：
+   - Perda Provinsi DKI Jakarta No. 1 Tahun 2024：住宅／非工業為 **2,4%**（工業為 3%）；通用參考 **3%**；Perda Kota Bandung Pasal 29(3) **8%**；Surabaya（Laporan PPID hlm. 93）**10%**。
+   - 標準零售估計（`HALF_UP` 內含稅公式）：`Stroom Bersih = round(Nominal ÷ (1 + PBJT))`、`PBJT = Nominal − Stroom Bersih`、`kWh = round(Stroom Bersih ÷ TDL, 2 小數)`。註：不同銀行／電子錢包通路手續費規則不同，實際 PLN 官方收據捨入可能差異 `±0,01 kWh` / `±Rp 1`。
+3. **銀行／電子錢包手續費（Biaya Admin）、印花稅與排除範圍**：
+   - Biaya Admin 採標準銀行／電子錢包外加模型（不扣減 kWh，預設 `Rp 2.500`，可調 `Rp 0–10.000`）。
+   - 單筆面額嚴格超過 `Rp 5.000.000` 加計 `Rp 10.000` Bea Meterai（UU No. 10/2020）；反推超過單筆最大代幣 `Rp 10.000.000` 時提示分筆購買。
+   - 排除 2025 年 1–2 月臨時性 50% 政府電費補貼折扣（僅採 2025–2026 標準 ESDM 住宅電價）。
 
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox id-pln-token`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
+## 驗收與閘門
+- `upgrade-fleet.mjs --apps id-pln-token --rebuild-offline --verify --smoke`：**PASS**（`ok: true`, `upgraded: true`, `offlineRebuilt: true`, `verified: true`, 18/18 Oracles + 8/8 R230 probes + 0 err / 0 warn lint + 8/8 smoke）
+- `node --test tools/verify.mjs`：**13/13 PASS (100%)**
+- `test-profile.mjs . --require-confirmed`：**PASS**（`confirmed`, `v001`, `general`）
+- 4 張 Chrome CDP 截圖（置於 scratch，未入庫）：
+  - Desktop `1280×800`：`scrollW=1280, scrollH=800, headerH=44`（精準單屏零捲動）
+  - Mobile `390×844`：`scrollW=390, headerH=44`（零水平溢位）
+  - Print `794×1123`：`scrollW=794, scrollH=1123`（精準單頁 A4）
+  - Offline `1280×800`：`scrollW=1280, scrollH=800, headerH=44`（100% 離線一致）
 
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
+- **Codex R3 Audit**: PASS (98/100, 0 P0 / 0 P1 / 0 P2) — ESDM 2025–2026 tariffs, DKI Jakarta 2.4% / Bandung 8% / Surabaya 10% PBJT-TL, UU No. 10/2020 Stamp Duty, Forward/Reverse mode isolation & 18/18 Oracles verified. Ready for GH 發布員 single-line repo creation & GitHub Pages publish.
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
-
-## 預覽編號
-
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
-
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /id-pln-token/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 id-pln-token 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。

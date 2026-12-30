@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "ID-PLN-AMOUNT-001: Exact integer Rupiah parser (0..10000000 Rp, digits=0) rejecting grouping dots, decimals, and negatives",
+      "regional": true
+    },
+    "tokenNominalField": {
+      "kind": "field",
+      "basis": "ID-PLN-FIELD-NOMINAL-001: tokenNominalRp accepts whole Rupiah 0..10000000 and retracts kwhReceivedX100 on empty, negative, decimal, grouped, or >10000000",
+      "regional": true
+    },
+    "targetKwhField": {
+      "kind": "field",
+      "basis": "ID-PLN-FIELD-TARGETKWH-001: targetKwh accepts comma-decimal 0,00..20000,00 kWh and retracts effectiveNominalRp on empty, negative, dot-decimal, or >20000,00",
+      "regional": true
+    },
+    "pbjtRateField": {
+      "kind": "field",
+      "basis": "ID-PLN-FIELD-PBJT-001: pbjtRatePct accepts 0,00..10,00% (UU HKPD cap) and retracts pbjtTaxRp on >10,00, negative, or dot-decimal",
+      "regional": true
+    },
+    "adminFeeField": {
+      "kind": "field",
+      "basis": "ID-PLN-FIELD-ADMIN-001: adminFeeRp accepts whole Rupiah 0..10000 and retracts totalPaidRp on negative, decimal, or >10000",
+      "regional": true
+    },
+    "dailyKwhField": {
+      "kind": "field",
+      "basis": "ID-PLN-FIELD-DAILYKWH-001: dailyKwh accepts 0,1..500,0 kWh/day and retracts estimatedDaysX10 on 0,0 (zero denominator), negative, or >500,0",
+      "regional": true
+    },
+    "meterai5MillionCliff": {
+      "kind": "boundary",
+      "basis": "ID-PLN-BOUNDARY-METERAI-5M: UU No. 10/2020 stamp duty is Rp 0 at Rp 4,999,999 and Rp 5,000,000, jumping to Rp 10,000 at Rp 5,000,001",
+      "regional": true
+    },
+    "zeroNominalNoAdminCliff": {
+      "kind": "boundary",
+      "basis": "ID-PLN-BOUNDARY-ZERO-ADMIN: Rp 0 token applies Rp 0 admin fee (totalPaid=0), while Rp 1 token applies admin fee (totalPaid=2501)",
+      "regional": true
+    }
+  }
+}
