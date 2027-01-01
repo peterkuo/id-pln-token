@@ -11,25 +11,25 @@
   "LAW_META": {
     "region": "ID",
     "jurisdiction": "ID-National",
-    "taxYear": 2026,
+    "taxYear": 2027,
     "effectiveFrom": "2025-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "effectiveTo": "2027-03-31",
+    "reviewDue": "2027-04-01",
     "authority": "Kementerian ESDM & PT PLN (Persero) · UU HKPD No. 1/2022",
     "officialUrl": "https://web.pln.co.id/pelanggan/tarif-tenaga-listrik/tariff-adjustment",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Jakarta",
     "sources": [
-      "Kementerian ESDM — Penetapan Tariff Adjustment Tenaga Listrik PT PLN (Persero) 2025–2026 (Triwulan I–IV, stabil): Rumah Tangga Bersubsidi R-1/TR 450 VA Rp 415/kWh, R-1/TR 900 VA Subsidi Rp 605/kWh; Nonsubsidi R-1M/TR 900 VA RTM Rp 1.352/kWh, R-1/TR 1.300 VA Rp 1.444,70/kWh, R-1/TR 2.200 VA Rp 1.444,70/kWh, R-2/TR 3.500–5.500 VA Rp 1.699,53/kWh, R-3/TR ≥6.600 VA Rp 1.699,53/kWh.",
+      "Kementerian ESDM — Permen ESDM No. 7 Tahun 2024 (Lampiran II) & Penetapan Tariff Adjustment Tenaga Listrik PT PLN (Persero) 2025–Triwulan I 2027 (Jan–Mar 2027, tetap/tidak naik): Rumah Tangga Bersubsidi R-1/TR 450 VA Rp 415/kWh, R-1/TR 900 VA Subsidi Rp 605/kWh; Nonsubsidi R-1M/TR 900 VA RTM Rp 1.352/kWh, R-1/TR 1.300 VA Rp 1.444,70/kWh, R-1/TR 2.200 VA Rp 1.444,70/kWh, R-2/TR 3.500–5.500 VA Rp 1.699,53/kWh, R-3/TR ≥6.600 VA Rp 1.699,53/kWh.",
       "UU No. 1 Tahun 2022 tentang Hubungan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah (UU HKPD, Pasal 58): Pajak Barang dan Jasa Tertentu atas Tenaga Listrik (PBJT-TL, sebelumnya PPJ) maksimum 10%; Perda Provinsi DKI Jakarta No. 1 Tahun 2024 menetapkan 2,4% untuk konsumsi listrik rumah tangga/non-industri (3% untuk industri/migas); Perda Kota Bandung Pasal 29(3) 8%; Surabaya (Laporan PPID hlm. 93) 10%.",
-      "Sistem Struk Token Prabayar PT PLN (Persero): Estimasi ritel standar dengan nominal token inklusif PBJT-TL (Nilai Stroom Bersih = round(Nominal Token / (1 + tarif PBJT-TL)), PBJT-TL = Nominal Token − Nilai Stroom Bersih, kWh = round(Nilai Stroom Bersih / TDL, 2 desimal)). Biaya admin bank/e-wallet ditambahkan di atas nominal token (beberapa kanal pembayaran dapat menerapkan potongan admin berbeda).",
-      "UU No. 10 Tahun 2020 tentang Bea Meterai: Bea meterai tunggal Rp 10.000 dikenakan pada transaksi dengan nilai nominal di atas Rp 5.000.000 (> Rp 5.000.000)."
+      "Sistem Struk Token Prabayar PT PLN (Persero): Estimasi ritel standar dengan nominal token inklusif PBJT-TL (Nilai Stroom Bersih = round(Nominal Token / (1 + tarif PBJT-TL)), PBJT-TL = Nominal Token − Nilai Stroom Bersih, kWh = round(Nilai Stroom Bersih / TDL, 0,01 kWh)). Biaya admin bank/e-wallet ditambahkan di atas nominal token (beberapa kanal pembayaran dapat menerapkan potongan admin berbeda).",
+      "UU No. 10 Tahun 2020 tentang Bea Meterai (Pasal 3 ayat (2) huruf g & Pasal 5): Bea meterai tunggal Rp 10.000 dikenakan pada transaksi dengan nilai nominal di atas Rp 5.000.000 (> Rp 5.000.000)."
     ],
     "exclusions": [
-      "Berlaku untuk golongan pelanggan rumah tangga prabayar (R-1/TR, R-1M/TR, R-2/TR, R-3/TR) dengan tarif standar ESDM 2025–2026. Tidak mencakup program diskon stimulus pemerintah 50% temporer Januari–Februari 2025, golongan bisnis (B-1/B-2/B-3), industri (I-1 s.d. I-4), sosial (S-1/S-2), pemerintah/PJU (P-1/P-2/P-3), maupun pelanggan pascabayar (biaya beban/rekening minimum)."
+      "Berlaku untuk golongan pelanggan rumah tangga prabayar (R-1/TR, R-1M/TR, R-2/TR, R-3/TR) dengan tarif standar ESDM 2025–Triwulan I 2027. Tidak mencakup program diskon stimulus pemerintah 50% temporer Januari–Februari 2025, golongan bisnis (B-1/B-2/B-3), industri (I-1 s.d. I-4), sosial (S-1/S-2), pemerintah/PJU (P-1/P-2/P-3), maupun pelanggan pascabayar (biaya beban/rekening minimum)."
     ],
     "assumptions": [
-      "Model estimasi ritel bank/e-wallet standar: seluruh perhitungan Rupiah (moneyDigits = 0), tarif sen/kWh (1/100 Rp), basis poin PBJT-TL (1/100%), dan kWh (1/100 kWh) menggunakan bilangan bulat BigInt eksak dengan pembulatan HALF_UP tanpa drift floating-point. Pembulatan struk resmi PLN atau perlakuan biaya admin kanal tertentu dapat berbeda sekitar ±0,01 kWh / ±Rp 1. Pembelian Rp 0 atau 0,00 kWh menghasilkan Rp 0 total bayar tanpa biaya admin."
+      "Model estimasi ritel bank/e-wallet standar: seluruh perhitungan Rupiah (moneyDigits = 0), tarif sen/kWh (1/100 Rp), basis poin PBJT-TL (1/100%), dan kWh (1/100 kWh) menggunakan bilangan bulat BigInt eksak dengan pembulatan HALF_UP tanpa drift floating-point. Pembulatan struk/meteran resmi PLN (0,01 kWh) atau perlakuan biaya admin kanal tertentu dapat berbeda sekitar ±0,01 kWh / ±Rp 1. Pembelian Rp 0 atau 0,00 kWh menghasilkan Rp 0 total bayar tanpa biaya admin."
     ]
   },
   "ruleSets": [
@@ -37,6 +37,12 @@
       "id": "id-pln-esdm-2026",
       "from": "2025-01-01",
       "toExclusive": "2027-01-01",
+      "paramsRef": "idPln2026"
+    },
+    {
+      "id": "id-pln-esdm-2027-q1",
+      "from": "2027-01-01",
+      "toExclusive": "2027-04-01",
       "paramsRef": "idPln2026"
     }
   ],
@@ -792,7 +798,8 @@
       "ID-PLN-15-REVERSE-100KWH-R1-1300-DKI-240",
       "ID-PLN-16-REVERSE-100KWH-R2-3500-SURABAYA-1000",
       "ID-PLN-17-REVERSE-50KWH-R1-450-SUB-PPJ-300",
-      "ID-PLN-18-REVERSE-3500KWH-R3-6600-TRIGGERS-METERAI"
+      "ID-PLN-18-REVERSE-3500KWH-R3-6600-TRIGGERS-METERAI",
+      "ID-PLN-19-2027-Q1-100K-R1-1300-DKI-240"
     ]
   },
   "acceptance": {

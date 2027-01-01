@@ -14,3 +14,4 @@
 
 ## 📥 近期收件區
 - 2026-12-30：v001 初版建置，涵蓋 18 個獨立手算 Oracle 與 8 項 R230 探針。
+- 2027-01-01（MAINT-0101 / v004）：完成一次官方法源核查——確認 ESDM 2027 Q1（Jan–Mar 2027）13 類非補貼與 24 類補貼住宅電價維持 Permen ESDM 7/2024 原價未調漲；補齊 UU HKPD No. 1/2022 Pasal 58（PBJT-TL 上限 10%）、Perda DKI Jakarta No. 1/2024（2.4%）、UU No. 10/2020（Bea Meterai > Rp 5M = Rp 10,000）、PLN 內含稅代幣與外加手續費模型、`0,01 kWh` 電表精度；將 `docs/LAW-SPEC.md` 升為 `R0-VERIFIED`（有效窗延至 `2027-03-31`，`reviewDue: 2027-04-01`），保留 `id-pln-esdm-2026` 並新增 `id-pln-esdm-2027-q1` 與第 19 筆 Q1 2027 Oracle。本機全閘門綠燈待 Codex 獨立複驗。

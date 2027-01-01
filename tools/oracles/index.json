@@ -546,6 +546,42 @@
       "derivation": [
         "Reverse 3,500.00 kWh at Rp 1,699.53/kWh: net = 5,948,355 Rp; PBJT 2.40% = 142,761 Rp; nominal = 6,091,116 Rp (> 5M triggers Rp 10,000 meterai); total = 6,103,616 Rp."
       ]
+    },
+    {
+      "id": "ID-PLN-19-2027-Q1-100K-R1-1300-DKI-240",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-pln-esdm-2027-q1",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "ESDM-2027-Q1-Unchanged-R1-1300",
+        "Perda-DKI-1-2024-PBJT-2.4pct"
+      ],
+      "input": {
+        "calcMode": "forward",
+        "vaClass": "r1_1300",
+        "tokenNominalRp": "100000",
+        "targetKwh": "100,00",
+        "pbjtRatePct": "2,40",
+        "adminFeeRp": "2500",
+        "dailyKwh": "5,0"
+      },
+      "expected": {
+        "tariffSen": "144470",
+        "effectiveNominalRp": "100000",
+        "netElectricityValueRp": "97656",
+        "pbjtTaxRp": "2344",
+        "stampDutyRp": "0",
+        "appliedAdminFeeRp": "2500",
+        "totalPaidRp": "102500",
+        "kwhReceivedX100": "6760",
+        "effectiveRateSen": "151627",
+        "nominalRateSen": "147929",
+        "estimatedDaysX10": "135"
+      },
+      "derivation": [
+        "Q1 2027 (Jan-Mar 2027) ESDM tariff unchanged at Rp 1,444.70/kWh for R-1/TR 1,300 VA; DKI Jakarta PBJT-TL 2.40% -> net Rp 97,656, PBJT Rp 2,344, 67.60 kWh, total paid Rp 102,500."
+      ]
     }
   ],
   "r230Probes": {

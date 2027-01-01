@@ -222,17 +222,34 @@ test('strict parsers & sign-after-rounding IDR formatters', () => {
 test('LAW_META statutory metadata and reviewDue boundary in Asia/Jakarta', () => {
   assert.equal(LAW_META.region, 'ID');
   assert.equal(LAW_META.jurisdiction, 'ID-National');
-  assert.equal(LAW_META.taxYear, 2026);
+  assert.equal(LAW_META.taxYear, 2027);
   assert.equal(LAW_META.effectiveFrom, '2025-01-01');
-  assert.equal(LAW_META.effectiveTo, '2026-12-31');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.effectiveTo, '2027-03-31');
+  assert.equal(LAW_META.reviewDue, '2027-04-01');
   assert.equal(LAW_META.timeZone, 'Asia/Jakarta');
   assert.equal(LAW_META.officialUrl, 'https://web.pln.co.id/pelanggan/tarif-tenaga-listrik/tariff-adjustment');
 
-  const dueDayId = new Date('2027-01-01T00:00:00+07:00');
+  const dueDayId = new Date('2027-04-01T00:00:00+07:00');
   assert.equal(isLawReviewDue(new Date(+dueDayId - 1)), false);
   assert.equal(isLawReviewDue(dueDayId), true);
   assert.equal(isLawReviewDue(new Date(+dueDayId + 86400000)), true);
+
+  // Verify historical 2026 ruleset and active Q1 2027 ruleset both evaluate accurately
+  const r2026 = computePlnToken({
+    calcMode: 'forward', vaClass: 'r1_1300', tokenNominalRp: '100000',
+    targetKwh: '100,00', pbjtRatePct: '2,40', adminFeeRp: '2500', dailyKwh: '5,0'
+  }, { evaluationDate: '2026-07-15' });
+  assert.equal(r2026.ok, true);
+  assert.equal(r2026.ruleSetId, 'id-pln-esdm-2026');
+  assert.equal(r2026.kwhReceivedX100, 6760);
+
+  const r2027 = computePlnToken({
+    calcMode: 'forward', vaClass: 'r1_1300', tokenNominalRp: '100000',
+    targetKwh: '100,00', pbjtRatePct: '2,40', adminFeeRp: '2500', dailyKwh: '5,0'
+  }, { evaluationDate: '2027-01-15' });
+  assert.equal(r2027.ok, true);
+  assert.equal(r2027.ruleSetId, 'id-pln-esdm-2027-q1');
+  assert.equal(r2027.kwhReceivedX100, 6760);
 });
 
 test('one portable file with same version and full license', () => {

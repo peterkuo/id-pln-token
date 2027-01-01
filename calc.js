@@ -1,7 +1,7 @@
 'use strict';
 
 // Single-source-of-truth adapter delegating all Indonesia PLN Prepaid Electricity Token
-// (ESDM 2025-2026 Residential Tariffs R-1/R-2/R-3, UU HKPD No. 1/2022 PBJT-TL,
+// (ESDM 2025-Q1 2027 Residential Tariffs R-1/R-2/R-3, UU HKPD No. 1/2022 PBJT-TL,
 // Perda DKI Jakarta No. 1/2024 2.4%, UU No. 10/2020 Bea Meterai > Rp 5M)
 // exact BigInt calculations to calculator-kit + descriptor.
 const IdPlnTokenCalc = (() => {
@@ -19,7 +19,7 @@ if (!CK || !DESCRIPTOR) {
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
 const PLN_PARAMS = DESCRIPTOR.params.idPln2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 const LAW_META = Object.freeze({
   region: 'ID',
